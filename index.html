@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toolix — جعبه‌ابزار آنلاین</title>
+  <meta name="description" content="مجموعه‌ی ابزارها و پلاگین‌های آنلاین؛ سبک، سریع و در دسترس.">
+  <meta name="theme-color" content="#140b33">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+
+  <!-- فونت‌ها: Syne/Lalezar برای تیترها، Manrope/Vazirmatn برای متن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=Lalezar&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- پس‌زمینه‌ی لایه‌ای -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <div class="glow glow-c"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- ═══════════ هدر ═══════════ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-wrap glass">
+        <a href="#/" class="brand" aria-label="Toolix">
+          <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="hdrG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#6df7cf"/><stop offset="1" stop-color="#4aa8ff"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#hdrG)"/>
+            <path d="M27 8 14 26h8l-1.5 14L34 22h-8l1-14z" fill="#0c1230"/>
+          </svg>
+          <span class="brand-name">Toolix<span class="brand-dot">.</span></span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="ناوبری اصلی">
+          <a href="#/" data-i18n="nav.home">خانه</a>
+          <a href="#/" data-scroll="tools" data-i18n="nav.tools">ابزارها</a>
+          <a href="#/" data-scroll="about" data-i18n="nav.about">درباره ما</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="lang-toggle glass" id="langToggle" type="button" aria-label="تغییر زبان / Switch language">
+            <span class="lang-opt" data-lang="fa">فا</span>
+            <span class="lang-opt" data-lang="en">EN</span>
+          </button>
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="منو" aria-expanded="false" aria-controls="mainNav">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════ محتوای داینامیک (توسط روتر رندر می‌شود) ═══════════ -->
+  <main id="app"></main>
+
+  <!-- ═══════════ فوتر ═══════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#/" class="brand" aria-label="Toolix">
+            <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+              <defs>
+                <linearGradient id="ftrG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#6df7cf"/><stop offset="1" stop-color="#4aa8ff"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#ftrG)"/>
+              <path d="M27 8 14 26h8l-1.5 14L34 22h-8l1-14z" fill="#0c1230"/>
+            </svg>
+            <span class="brand-name">Toolix<span class="brand-dot">.</span></span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline"></p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.links">لینک‌های سریع</h4>
+          <a href="#/" data-i18n="nav.home">خانه</a>
+          <a href="#/" data-scroll="tools" data-i18n="nav.tools">ابزارها</a>
+          <a href="#/" data-scroll="about" data-i18n="nav.about">درباره ما</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.dev">نقشه‌ی راه</h4>
+          <ul class="roadmap">
+            <li data-i18n="footer.r1">نسخه‌ی PWA و قابلیت نصب</li>
+            <li data-i18n="footer.r2">اتصال به Supabase</li>
+            <li data-i18n="footer.r3">کتابخانه‌ی باز API</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Toolix — <span data-i18n="footer.rights">همه‌ی حقوق محفوظ است.</span></p>
+        <span class="ver-pill">v1.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
